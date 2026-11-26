@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Kavruk Kahve Atölyesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kavruk, Kadıköy'de haftada iki gün küçük partilerle kahve kavuran bir atölye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: porselen fincan zemini üzerinde espresso mürekkebi; tek cesur öğe hero'daki kavurma eğrisi, gerisi sakin bir dergi ızgarası. */
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #24170F;
+  --muted: #625953;
+  --line: #DADDE4;
+  --cobalt: #1C3DAA;
+  --on-cobalt: #FFFFFF;
+  --cobalt-soft: #E5EAF8;
+  --ok: #1F7A4A;
+  --ok-soft: #E2F2E8;
+  --warn: #9A5B00;
+
+  /* kavurma ölçeği: konu renkleri */
+  --bean: #AEB37E;
+  --maillard: #C99A5B;
+  --dev: #7A4B2B;
+  --r1: #CDA77E;
+  --r2: #A87547;
+  --r3: #7E4F2E;
+  --r4: #563320;
+  --r5: #2C1A11;
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.9rem, 1.3rem + 2.4vw, 2.75rem);
+  --fs-hero: clamp(2.75rem, 1.5rem + 5.4vw, 5.4rem);
+
+  --radius: 14px;
+  --header-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16110D;
+    --surface: #201914;
+    --ink: #F2EDE7;
+    --muted: #B4AAA1;
+    --line: #3A3029;
+    --cobalt: #93A8F6;
+    --on-cobalt: #0D1433;
+    --cobalt-soft: #222A48;
+    --ok: #7FD3A2;
+    --ok-soft: #173325;
+    --warn: #F0B45A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16110D;
+  --surface: #201914;
+  --ink: #F2EDE7;
+  --muted: #B4AAA1;
+  --line: #3A3029;
+  --cobalt: #93A8F6;
+  --on-cobalt: #0D1433;
+  --cobalt-soft: #222A48;
+  --ok: #7FD3A2;
+  --ok-soft: #173325;
+  --warn: #F0B45A;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Butonlar */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cobalt);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, transform .15s;
+}
+.btn-primary { background: var(--cobalt); color: var(--on-cobalt); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--cobalt); }
+.btn-ghost:hover { background: var(--cobalt-soft); }
+.btn:disabled { border-color: var(--line); background: transparent; color: var(--muted); cursor: not-allowed; transform: none; }
+
+/* Üst bar */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--header-h);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 85%;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.bean ellipse { fill: var(--cobalt); }
+.bean path { stroke: var(--bg); }
+.nav { display: flex; gap: 4px; }
+.nav a {
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+.nav a:hover { color: var(--ink); background: var(--cobalt-soft); }
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cart-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  display: inline-grid;
+  place-items: center;
+}
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  place-items: center;
+}
+.menu-btn span, .menu-btn span::before, .menu-btn span::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  position: relative;
+  transition: transform .2s, background-color .2s;
+}
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+.menu-btn span::before { top: -6px; }
+.menu-btn span::after { top: 6px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+.mobile-nav { border-top: 1px solid var(--line); }
+.mobile-nav ul { list-style: none; margin: 0; padding-block: 8px 16px; display: grid; }
+.mobile-nav a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-nav li:last-child a { border-bottom: 0; }
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-grid; }
+}
+
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Hero */
+.hero { padding-block: clamp(40px, 7vw, 88px) clamp(32px, 5vw, 56px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.hero h1 {
+  font-size: var(--fs-hero);
+  font-weight: 760;
+  font-stretch: 80%;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+.hero h1 em { font-style: normal; color: var(--cobalt); }
+.lede { font-size: var(--fs-lg); color: var(--muted); max-width: 34ch; line-height: 1.5; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.curve-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 16px;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.curve-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: var(--fs-xs);
+}
+.curve-head strong { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-sm); }
+.legend { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.legend i { width: 18px; height: 3px; border-radius: 2px; background: var(--cobalt); display: inline-block; }
+.curve { width: 100%; height: auto; display: block; overflow: visible; }
+.curve text { font-family: var(--font-mono); font-size: 11.5px; fill: var(--muted); }
+.curve .grid { stroke: var(--line); stroke-width: 1; }
+.curve .axis { stroke: var(--muted); stroke-width: 1; opacity: .6; }
+.curve .line { fill: none; stroke: var(--cobalt); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.curve .dot { fill: var(--surface); stroke: var(--cobalt); stroke-width: 2.5; }
+.curve .dot-solid { fill: var(--cobalt); }
+.curve .ring { fill: none; stroke: var(--cobalt); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: crack 2.4s ease-out infinite; }
+.curve .label-strong { fill: var(--ink); font-weight: 500; }
+.curve .ph-bean { fill: var(--bean); }
+.curve .ph-maillard { fill: var(--maillard); }
+.curve .ph-dev { fill: var(--dev); }
+@keyframes crack {
+  0% { transform: scale(1); opacity: .9; }
+  80%, 100% { transform: scale(3.2); opacity: 0; }
+}
+@media (max-width: 600px) {
+  .curve text { font-size: 14.5px; }
+  .curve-card { padding: 16px 12px 12px; }
+}
+.curve-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.curve-foot b { color: var(--ink); font-weight: 500; }
+
+.facts {
+  margin: clamp(32px, 5vw, 56px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts div { padding: 18px 20px 18px 0; display: grid; gap: 2px; min-width: 0; }
+.facts div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.facts dt { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--font-display); font-weight: 650; font-stretch: 90%; font-size: 1.3rem; line-height: 1.25; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div { padding: 16px 12px 16px 0; }
+  .facts div + div { padding-left: 0; border-left: 0; }
+  .facts div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Bölümler */
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 12px; max-width: 62ch; margin-bottom: clamp(28px, 4vw, 44px); }
+.section-head h2 { font-size: var(--fs-xl); font-weight: 720; font-stretch: 85%; line-height: 1.05; letter-spacing: -0.01em; }
+.section-head p { color: var(--muted); }
+
+/* Kahveler */
+.coffees {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1080px) { .coffees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .coffees { grid-template-columns: minmax(0, 1fr); } }
+.coffee {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 14px;
+  min-width: 0;
+}
+.coffee h3 { font-size: 1.6rem; font-weight: 720; font-stretch: 85%; line-height: 1.05; }
+.coffee .meta { font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; }
+.notes { font-size: var(--fs-sm); }
+.notes span { color: var(--muted); }
+.roast { display: grid; gap: 6px; }
+.roast-label { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-xs); }
+.roast-label b { font-weight: 500; }
+.roast-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--r1), var(--r2) 30%, var(--r3) 55%, var(--r4) 78%, var(--r5));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.roast-bar i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pos) * 100%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--cobalt);
+  transform: translate(-50%, -50%);
+}
+.roast-ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+.buy { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.buy-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.price { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; font-stretch: 90%; }
+.weight { font-size: var(--fs-xs); color: var(--muted); }
+.buy-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.select {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: var(--fs-sm);
+}
+.buy-controls .btn { min-height: 44px; padding: 0 16px; }
+.coffee { container-type: inline-size; }
+@container (max-width: 300px) {
+  .buy-controls { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Demleme */
+.brew {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 860px) { .brew { grid-template-columns: minmax(0, 1fr); } }
+.brew-controls { display: grid; gap: 24px; align-content: start; }
+.field-label { display: block; font-weight: 600; font-size: var(--fs-sm); margin-bottom: 10px; }
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; padding: 0; margin: 0; }
+.methods legend { padding: 0; }
+.method { position: relative; }
+.method input { position: absolute; opacity: 0; pointer-events: none; }
+.method label {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.method label b { font-weight: 600; }
+.method label span { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); }
+.method input:checked + label { border-color: var(--cobalt); background: var(--cobalt-soft); }
+.method input:focus-visible + label { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.stepper button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.stepper button:hover:not(:disabled) { background: var(--cobalt-soft); }
+.stepper button:disabled { color: var(--line); cursor: not-allowed; }
+.stepper output { min-width: 64px; text-align: center; font-family: var(--font-mono); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.brew-result {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 32px);
+  display: grid;
+  gap: 24px;
+  align-content: space-between;
+}
+.brew-result .eyebrow { color: inherit; opacity: .8; }
+.dose { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.dose div { display: grid; }
+.dose strong {
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-stretch: 80%;
+  font-size: clamp(3rem, 2rem + 4vw, 4.6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dose span { font-size: var(--fs-sm); opacity: .85; }
+.tips { margin: 0; display: grid; gap: 0; }
+.tips div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--on-cobalt) 25%, transparent); }
+.tips dt { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; opacity: .8; padding-top: 2px; }
+.tips dd { margin: 0; font-size: var(--fs-sm); }
+@media (max-width: 420px) { .tips div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Kavurma adımları */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  counter-reset: step;
+}
+.steps li { counter-increment: step; padding: 20px 20px 0 0; border-top: 2px solid var(--ink); display: grid; gap: 8px; align-content: start; min-width: 0; }
+.steps li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--cobalt);
+  font-weight: 500;
+}
+.steps h3 { font-size: 1.25rem; font-weight: 680; font-stretch: 90%; }
+.steps p { font-size: var(--fs-sm); color: var(--muted); }
+.steps .stat { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink); }
+@media (max-width: 960px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li, .steps li + li { padding: 16px 0 20px; border-left: 0; border-top: 1px solid var(--line); grid-template-columns: 3rem minmax(0, 1fr); column-gap: 8px; }
+  .steps li:first-child { border-top: 2px solid var(--ink); }
+  .steps li::before { grid-row: span 3; padding-top: 4px; }
+}
+
+/* Atölye */
+.workshops { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+@media (max-width: 960px) { .workshops { grid-template-columns: minmax(0, 1fr); } }
+.ws-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ws {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.ws-date { display: grid; line-height: 1.1; }
+.ws-date b { font-family: var(--font-display); font-weight: 760; font-stretch: 80%; font-size: 2.4rem; font-variant-numeric: tabular-nums; }
+.ws-date span { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ws-body { display: grid; gap: 6px; min-width: 0; }
+.ws-body h3 { font-size: 1.3rem; font-weight: 680; font-stretch: 90%; }
+.ws-body p { font-size: var(--fs-sm); color: var(--muted); }
+.ws-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-mono); font-size: var(--fs-xs); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: var(--fs-xs); }
+.pill-ok { background: var(--ok-soft); color: var(--ok); }
+.pill-full { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.ws-side { display: grid; justify-items: end; gap: 10px; }
+.ws-side .price { font-size: 1.3rem; }
+.ws-side .btn { min-height: 40px; padding: 0 16px; }
+@media (max-width: 600px) {
+  .ws { grid-template-columns: 4.25rem minmax(0, 1fr); }
+  .ws-date b { font-size: 2rem; }
+  .ws-side { grid-column: 2; justify-items: start; grid-auto-flow: column; align-items: center; justify-content: space-between; }
+}
+
+.reserve {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + 16px);
+}
+@media (max-width: 960px) { .reserve { position: static; } }
+.reserve h3 { font-size: 1.5rem; font-weight: 720; font-stretch: 85%; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: var(--fs-sm); font-weight: 600; }
+.input {
+  min-height: 46px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: var(--fs-base);
+}
+.input:focus-visible, .select:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.input[aria-invalid="true"] { border-color: var(--warn); }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: 12px; }
+.error { color: var(--warn); font-size: var(--fs-xs); }
+.fine { font-size: var(--fs-xs); color: var(--muted); }
+.success {
+  border-radius: 12px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  padding: 14px 16px;
+  font-size: var(--fs-sm);
+  display: grid;
+  gap: 4px;
+}
+.success b { color: inherit; }
+
+/* Ziyaret */
+.visit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+@media (max-width: 860px) { .visit { grid-template-columns: minmax(0, 1fr); } }
+.visit-block { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.visit-block h3 { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.address { font-family: var(--font-display); font-weight: 650; font-stretch: 90%; font-size: 1.45rem; line-height: 1.25; font-style: normal; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 600; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.status.open { color: var(--ok); }
+.status.open i { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.hours { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.hours th, .hours td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.hours td { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hours tr.today th, .hours tr.today td { font-weight: 600; color: var(--cobalt); }
+.contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.contact-line .mono { font-size: 1.05rem; user-select: all; }
+.copy-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+/* Alt bilgi */
+.site-footer { border-top: 1px solid var(--line); padding-block: 40px; }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.footer-note { font-size: var(--fs-xs); color: var(--muted); max-width: 60ch; }
+
+/* Bildirim */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  max-width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 30;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Kavruk ana sayfa">
+      <svg class="bean" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="rotate(32 12 12)">
+          <ellipse cx="12" cy="12" rx="7" ry="10"></ellipse>
+          <path d="M12 2.6c-2.4 3.2-2.4 6.2 0 9.4s2.4 6.2 0 9.4" fill="none" stroke-width="1.7" stroke-linecap="round"></path>
+        </g>
+      </svg>
+      Kavruk
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#kahveler">Kahveler</a>
+      <a href="#demleme">Demleme</a>
+      <a href="#kavurma">Kavurma</a>
+      <a href="#atolye">Atölye</a>
+      <a href="#ziyaret">Ziyaret</a>
+    </nav>
+    <button class="cart-btn" id="cart-btn" type="button" aria-label="Sepet, 0 ürün">
+      Sepet <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menüyü aç">
+      <span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil menü" hidden>
+    <ul class="wrap">
+      <li><a href="#kahveler">Kahveler</a></li>
+      <li><a href="#demleme">Demleme</a></li>
+      <li><a href="#kavurma">Kavurma</a></li>
+      <li><a href="#atolye">Atölye</a></li>
+      <li><a href="#ziyaret">Ziyaret</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Moda, Kadıköy · Salı ve Cuma kavrulur</p>
+          <h1 id="hero-title">Her parti, kendi <em>eğrisiyle</em> kavrulur.</h1>
+          <p class="lede">Kavruk, haftada iki sabah 12 kiloluk partilerle kahve kavuran küçük bir atölye. Her kökene ayrı bir sıcaklık eğrisi çıkarıyor, kavurma tarihini paketin üstüne basıyoruz.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kahveler">Kahveleri gör</a>
+            <a class="btn btn-ghost" href="#atolye">Atölyede yer ayırt</a>
+          </div>
+        </div>
+
+        <figure class="curve-card" aria-labelledby="curve-caption">
+          <div class="curve-head">
+            <strong id="curve-caption">Parti #0148 · Guji Hambela</strong>
+            <span class="mono">24.11.2026</span>
+          </div>
+          <span class="legend"><i></i> Çekirdek sıcaklığı, °C · süre, dk</span>
+          <svg class="curve" viewBox="0 0 440 290" role="img" aria-label="Kavurma eğrisi: çekirdek 1:30'da 94 °C ile dönüş noktasına iniyor, 8:40'ta 196 °C'de birinci çatlama, 10:30'da 210 °C'de boşaltma.">
+            <line class="grid" x1="40" y1="175.6" x2="424" y2="175.6"></line>
+            <line class="grid" x1="40" y1="120" x2="424" y2="120"></line>
+            <line class="grid" x1="40" y1="64.4" x2="424" y2="64.4"></line>
+            <line class="axis" x1="40" y1="220" x2="424" y2="220"></line>
+            <text x="34" y="179.6" text-anchor="end">100</text>
+            <text x="34" y="124" text-anchor="end">150</text>
+            <text x="34" y="68.4" text-anchor="end">200</text>
+            <text x="40" y="238" text-anchor="middle">0</text>
+            <text x="104" y="238" text-anchor="middle">2</text>
+            <text x="168" y="238" text-anchor="middle">4</text>
+            <text x="232" y="238" text-anchor="middle">6</text>
+            <text x="296" y="238" text-anchor="middle">8</text>
+            <text x="360" y="238" text-anchor="middle">10</text>
+            <text x="424" y="238" text-anchor="middle">12</text>
+
+            <path class="line" d="M40.0 58.9 C42.7 70.9 50.7 112.4 56.0 131.1 C61.3 149.8 66.7 162.6 72.0 171.1 C77.3 179.6 82.7 180.9 88.0 182.2 C93.3 183.5 96.0 182.2 104.0 178.9 C112.0 175.6 125.3 168.3 136.0 162.2 C146.7 156.1 157.3 148.7 168.0 142.2 C178.7 135.7 189.3 129.3 200.0 123.3 C210.7 117.4 221.3 112.2 232.0 106.7 C242.7 101.1 253.3 95.2 264.0 90.0 C274.7 84.8 287.1 79.1 296.0 75.6 C304.9 72.0 309.3 71.3 317.3 68.9 C325.3 66.5 334.2 63.7 344.0 61.1 C353.8 58.5 370.7 54.6 376.0 53.3"></path>
+
+            <circle class="dot" cx="88" cy="182.2" r="4.5"></circle>
+            <text x="96" y="205">Dönüş · 1:30 · 94 °C</text>
+
+            <circle class="ring" cx="317.3" cy="68.9" r="5"></circle>
+            <circle class="dot-solid" cx="317.3" cy="68.9" r="5"></circle>
+            <text class="label-strong" x="309" y="44" text-anchor="end">1. çatlama · 8:40 · 196 °C</text>
+
+            <circle class="dot" cx="376" cy="53.3" r="4.5"></circle>
+            <text x="376" y="32" text-anchor="middle">Boşaltma 10:30</text>
+
+            <rect class="ph-bean" x="40" y="248" width="160" height="6" rx="1"></rect>
+            <rect class="ph-maillard" x="200" y="248" width="117.3" height="6" rx="1"></rect>
+            <rect class="ph-dev" x="317.3" y="248" width="58.7" height="6" rx="1"></rect>
+            <text x="120" y="270" text-anchor="middle">Kurutma</text>
+            <text x="258.7" y="270" text-anchor="middle">Maillard</text>
+            <text x="346.7" y="270" text-anchor="middle">Gelişim</text>
+            <text x="120" y="286" text-anchor="middle">5:00</text>
+            <text x="258.7" y="286" text-anchor="middle">3:40</text>
+            <text x="346.7" y="286" text-anchor="middle">1:50</text>
+          </svg>
+          <figcaption class="curve-foot mono">
+            <span>Toplam <b>10:30</b></span>
+            <span>Gelişim oranı <b>%17,5</b></span>
+            <span>Kayıp <b>%13,8</b></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Kavurma günleri</dt><dd>Salı, Cuma</dd></div>
+        <div><dt>Parti büyüklüğü</dt><dd>12 kg</dd></div>
+        <div><dt>Dinlendirme</dt><dd>48 saat</dd></div>
+        <div><dt>En iyi dönemi</dt><dd>Kavurmadan 5–30 gün sonra</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="kahveler" aria-labelledby="kahveler-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kahveler</p>
+        <h2 id="kahveler-title">Bu hafta kavrulanlar</h2>
+        <p>Dört kahve, dört ayrı profil. Kavurma derecesini Agtron ölçeğiyle yazıyoruz: sayı büyüdükçe kavurma açılır, küçüldükçe koyulaşır.</p>
+      </div>
+
+      <div class="coffees">
+        <article class="coffee" data-name="Hambela">
+          <p class="eyebrow">Etiyopya · Guji</p>
+          <div>
+            <h3>Hambela</h3>
+            <p class="meta">Yıkanmış · 1.950–2.200 m</p>
+          </div>
+          <p class="notes"><span>Notlar:</span> bergamot, beyaz şeftali, yasemin</p>
+          <div class="roast">
+            <div class="roast-label mono"><b>Açık</b><span>Agtron 72</span></div>
+            <div class="roast-bar" style="--pos: .33" role="img" aria-label="Kavurma derecesi: açık, Agtron 72"><i></i></div>
+            <div class="roast-ends mono"><span>açık</span><span>koyu</span></div>
+          </div>
+          <div class="buy">
+            <div class="buy-row"><span class="price">780 ₺</span><span class="weight mono">250 g</span></div>
+            <div class="buy-controls">
+              <label class="sr-only" for="grind-hambela">Öğütme</label>
+              <select class="select" id="grind-hambela" aria-label="Öğütme">
+                <option>Çekirdek</option>
+                <option selected>Filtre</option>
+                <option>French press</option>
+                <option>Espresso</option>
+                <option>Türk kahvesi</option>
+              </select>
+              <button class="btn btn-primary add" type="button">Sepete ekle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="coffee" data-name="La Plata">
+          <p class="eyebrow">Kolombiya · Huila</p>
+          <div>
+            <h3>La Plata</h3>
+            <p class="meta">Yıkanmış · 1.750 m</p>
+          </div>
+          <p class="notes"><span>Notlar:</span> kırmızı elma, karamel, portakal kabuğu</p>
+          <div class="roast">
+            <div class="roast-label mono"><b>Orta-açık</b><span>Agtron 63</span></div>
+            <div class="roast-bar" style="--pos: .46" role="img" aria-label="Kavurma derecesi: orta-açık, Agtron 63"><i></i></div>
+            <div class="roast-ends mono"><span>açık</span><span>koyu</span></div>
+          </div>
+          <div class="buy">
+            <div class="buy-row"><span class="price">690 ₺</span><span class="weight mono">250 g</span></div>
+            <div class="buy-controls">
+              <label class="sr-only" for="grind-laplata">Öğütme</label>
+              <select class="select" id="grind-laplata" aria-label="Öğütme">
+                <option>Çekirdek</option>
+                <option selected>Filtre</option>
+                <option>French press</option>
+                <option>Espresso</option>
+                <option>Türk kahvesi</option>
+              </select>
+              <button class="btn btn-primary add" type="button">Sepete ekle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="coffee" data-name="Mineiro">
+          <p class="eyebrow">Brezilya · Cerrado</p>
+          <div>
+            <h3>Mineiro</h3>
+            <p class="meta">Doğal · 1.100 m</p>
+          </div>
+          <p class="notes"><span>Notlar:</span> fındık, sütlü çikolata, kuru üzüm</p>
+          <div class="roast">
+            <div class="roast-label mono"><b>Orta</b><span>Agtron 55</span></div>
+            <div class="roast-bar" style="--pos: .57" role="img" aria-label="Kavurma derecesi: orta, Agtron 55"><i></i></div>
+            <div class="roast-ends mono"><span>açık</span><span>koyu</span></div>
+          </div>
+          <div class="buy">
+            <div class="buy-row"><span class="price">620 ₺</span><span class="weight mono">250 g</span></div>
+            <div class="buy-controls">
+              <label class="sr-only" for="grind-mineiro">Öğütme</label>
+              <select class="select" id="grind-mineiro" aria-label="Öğütme">
+                <option>Çekirdek</option>
+                <option>Filtre</option>
+                <option>French press</option>
+                <option selected>Espresso</option>
+                <option>Türk kahvesi</option>
+              </select>
+              <button class="btn btn-primary add" type="button">Sepete ekle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="coffee" data-name="Cezve Harmanı">
+          <p class="eyebrow">Kavruk harmanı</p>
+          <div>
+            <h3>Cezve Harmanı</h3>
+            <p class="meta">Brezilya + Kolombiya · Türk kahvesi için</p>
+          </div>
+          <p class="notes"><span>Notlar:</span> kakao, kavrulmuş fındık, esmer şeker</p>
+          <div class="roast">
+            <div class="roast-label mono"><b>Orta-koyu</b><span>Agtron 45</span></div>
+            <div class="roast-bar" style="--pos: .71" role="img" aria-label="Kavurma derecesi: orta-koyu, Agtron 45"><i></i></div>
+            <div class="roast-ends mono"><span>açık</span><span>koyu</span></div>
+          </div>
+          <div class="buy">
+            <div class="buy-row"><span class="price">540 ₺</span><span class="weight mono">250 g</span></div>
+            <div class="buy-controls">
+              <label class="sr-only" for="grind-cezve">Öğütme</label>
+              <select class="select" id="grind-cezve" aria-label="Öğütme">
+                <option>Çekirdek</option>
+                <option>Filtre</option>
+                <option>French press</option>
+                <option>Espresso</option>
+                <option selected>Türk kahvesi</option>
+              </select>
+              <button class="btn btn-primary add" type="button">Sepete ekle</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demleme" aria-labelledby="demleme-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Demleme</p>
+        <h2 id="demleme-title">Kaç gram kahve koymalı?</h2>
+        <p>Yöntemi ve fincan sayısını seç, oranı senin için hesaplayalım.</p>
+      </div>
+
+      <div class="brew">
+        <div class="brew-controls">
+          <fieldset class="methods">
+            <legend class="field-label">Yöntem</legend>
+            <div class="method"><input type="radio" name="method" id="m-v60" value="v60" checked><label for="m-v60"><b>V60</b><span>1:16</span></label></div>
+            <div class="method"><input type="radio" name="method" id="m-press" value="press"><label for="m-press"><b>French press</b><span>1:15</span></label></div>
+            <div class="method"><input type="radio" name="method" id="m-cezve" value="cezve"><label for="m-cezve"><b>Cezve</b><span>1:10</span></label></div>
+            <div class="method"><input type="radio" name="method" id="m-espresso" value="espresso"><label for="m-espresso"><b>Espresso</b><span>1:2</span></label></div>
+          </fieldset>
+          <div>
+            <span class="field-label" id="cups-label">Fincan sayısı</span>
+            <div class="stepper" role="group" aria-labelledby="cups-label">
+              <button type="button" id="cups-minus" aria-label="Bir fincan azalt">−</button>
+              <output id="cups" aria-live="polite">2</output>
+              <button type="button" id="cups-plus" aria-label="Bir fincan artır">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="brew-result" aria-live="polite">
+          <p class="eyebrow" id="brew-title">V60 · 2 fincan</p>
+          <div class="dose">
+            <div><strong id="dose-coffee">31 g</strong><span>kahve</span></div>
+            <div><strong id="dose-water">500 ml</strong><span id="water-label">su</span></div>
+          </div>
+          <dl class="tips">
+            <div><dt>Öğütme</dt><dd id="tip-grind">Orta-ince, iri tuz gibi</dd></div>
+            <div><dt>Süre</dt><dd id="tip-time">2:30–3:00 dakika</dd></div>
+            <div><dt>Su</dt><dd id="tip-water">92–94 °C</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kavurma" aria-labelledby="kavurma-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kavurma</p>
+        <h2 id="kavurma-title">Çekirdekten pakete beş adım</h2>
+        <p>Yeşil çekirdeğin depoya girdiği günden paketin kapandığı ana kadar her partinin kaydını tutuyoruz.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Numune ve tadım</h3>
+          <p>Her yeşil çekirdek önce küçük bir numune olarak kavrulur ve tadılır. Beğenmediğimizi almayız.</p>
+          <span class="stat">100 g numune</span>
+        </li>
+        <li>
+          <h3>Profil</h3>
+          <p>Her kökene ayrı bir sıcaklık eğrisi çıkarırız. Yukarıdaki eğri bu haftaki Guji partisine ait.</p>
+          <span class="stat">3–4 deneme kavurması</span>
+        </li>
+        <li>
+          <h3>Kavurma</h3>
+          <p>Salı ve Cuma sabahları kavururuz. Sıcaklık her saniye kaydedilir.</p>
+          <span class="stat">12 kg / parti</span>
+        </li>
+        <li>
+          <h3>Dinlendirme</h3>
+          <p>Kavrulan kahve gazını atsın diye kilitli kovalarda bekler.</p>
+          <span class="stat">48 saat</span>
+        </li>
+        <li>
+          <h3>Paketleme</h3>
+          <p>Tek yönlü valfli paketlere konur, üstüne parti numarası ve kavurma tarihi basılır.</p>
+          <span class="stat">250 g · 1 kg</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="atolye" aria-labelledby="atolye-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Atölye</p>
+        <h2 id="atolye-title">Aralık atölyeleri</h2>
+        <p>Küçük gruplar halinde, kavurma makinesinin yanındaki uzun masada. Kahve ve ekipman bizden.</p>
+      </div>
+
+      <div class="workshops">
+        <ul class="ws-list">
+          <li class="ws">
+            <div class="ws-date"><b>06</b><span>Ara · Paz</span></div>
+            <div class="ws-body">
+              <h3>Evde filtre kahve</h3>
+              <p>V60 ve Chemex ile demleme, öğütme ayarı ve oran. Herkes kendi fincanını demler.</p>
+              <div class="ws-meta"><span>11:00 · 2 saat</span><span class="pill pill-ok">2 yer kaldı</span></div>
+            </div>
+            <div class="ws-side"><span class="price">950 ₺</span><button class="btn btn-ghost pick" type="button" data-ws="filtre">Yer ayırt</button></div>
+          </li>
+          <li class="ws">
+            <div class="ws-date"><b>12</b><span>Ara · Cmt</span></div>
+            <div class="ws-body">
+              <h3>Tadım: Doğu Afrika</h3>
+              <p>Etiyopya, Kenya ve Ruanda'dan altı kahveyi profesyonel tadım yöntemiyle yan yana deniyoruz.</p>
+              <div class="ws-meta"><span>14:00 · 1,5 saat</span><span class="pill pill-ok">5 yer kaldı</span></div>
+            </div>
+            <div class="ws-side"><span class="price">750 ₺</span><button class="btn btn-ghost pick" type="button" data-ws="tadim">Yer ayırt</button></div>
+          </li>
+          <li class="ws">
+            <div class="ws-date"><b>20</b><span>Ara · Paz</span></div>
+            <div class="ws-body">
+              <h3>Cezvede Türk kahvesi</h3>
+              <p>Öğütme, su oranı, ateş ayarı ve köpük. Herkes kendi cezvesiyle pişirir.</p>
+              <div class="ws-meta"><span>11:00 · 2 saat</span><span class="pill pill-full">Dolu</span></div>
+            </div>
+            <div class="ws-side"><span class="price">850 ₺</span><button class="btn btn-ghost" type="button" disabled>Dolu</button></div>
+          </li>
+        </ul>
+
+        <form class="reserve" id="reserve-form" novalidate>
+          <h3>Yer ayırt</h3>
+          <div class="field">
+            <label for="ws-select">Atölye</label>
+            <select class="select" id="ws-select" name="workshop">
+              <option value="filtre">6 Aralık · Evde filtre kahve</option>
+              <option value="tadim">12 Aralık · Tadım: Doğu Afrika</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ws-name">Ad soyad</label>
+            <input class="input" id="ws-name" name="name" type="text" autocomplete="name" placeholder="Ayşe Yılmaz" aria-describedby="ws-name-err">
+            <span class="error" id="ws-name-err" hidden>Adını yaz, kimin geleceğini bilelim.</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ws-phone">Telefon</label>
+              <input class="input" id="ws-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="ws-phone-err">
+              <span class="error" id="ws-phone-err" hidden>Numara 10 ya da 11 haneli olmalı.</span>
+            </div>
+            <div class="field">
+              <label for="ws-people">Kişi</label>
+              <select class="select" id="ws-people" name="people">
+                <option>1</option>
+                <option>2</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Talebi gönder</button>
+          <p class="fine">Bu bir örnek sitedir. Talepler bir yere gönderilmez.</p>
+          <div class="success" id="reserve-ok" role="status" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ziyaret" aria-labelledby="ziyaret-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ziyaret</p>
+        <h2 id="ziyaret-title">Atölyeye uğra</h2>
+        <p>Kavurma günlerinde kapıdan girer girmez anlarsın. Çekirdekleri tadıp seçebilir, istersen orada öğüttürebilirsin.</p>
+      </div>
+      <div class="visit">
+        <div class="visit-block">
+          <h3>Adres</h3>
+          <address class="address">Örnek Sokak No: 12<br>Moda, Kadıköy / İstanbul</address>
+          <span class="status" id="open-status"><i></i><span>Çalışma saatleri</span></span>
+        </div>
+        <div class="visit-block">
+          <h3>Saatler</h3>
+          <table class="hours">
+            <tbody>
+              <tr data-days="1"><th scope="row">Pazartesi</th><td>Kapalı</td></tr>
+              <tr data-days="2 3 4 5"><th scope="row">Salı – Cuma</th><td>08:00 – 19:00</td></tr>
+              <tr data-days="6 0"><th scope="row">Cumartesi – Pazar</th><td>09:00 – 20:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="visit-block">
+          <h3>İletişim</h3>
+          <div class="contact-line"><span class="mono" id="phone-text">0216 000 01 48</span><button class="copy-btn" type="button" data-copy="phone-text">Kopyala</button></div>
+          <div class="contact-line"><span class="mono" id="mail-text">merhaba@kavruk.example</span><button class="copy-btn" type="button" data-copy="mail-text">Kopyala</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#top" aria-label="Başa dön">
+      <svg class="bean" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="rotate(32 12 12)">
+          <ellipse cx="12" cy="12" rx="7" ry="10"></ellipse>
+          <path d="M12 2.6c-2.4 3.2-2.4 6.2 0 9.4s2.4 6.2 0 9.4" fill="none" stroke-width="1.7" stroke-linecap="round"></path>
+        </g>
+      </svg>
+      Kavruk
+    </a>
+    <p class="footer-note">Bu sayfa bir tasarım örneğidir. Kavruk hayali bir işletmedir; adres, telefon, fiyat ve tarihler örnek olarak yazılmıştır. © 2026</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Bildirim */
+  var toastEl = $('#toast');
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* Mobil menü */
+  var menuBtn = $('#menu-btn');
+  var mobileNav = $('#mobile-nav');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    mobileNav.hidden = !open;
+  }
+  menuBtn.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+  $$('#mobile-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860) setMenu(false); });
+
+  /* Sepet */
+  var count = 0;
+  var countEl = $('#cart-count');
+  var cartBtn = $('#cart-btn');
+  $$('.add').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.coffee');
+      var grind = card.querySelector('select').value;
+      count += 1;
+      countEl.textContent = count;
+      cartBtn.setAttribute('aria-label', 'Sepet, ' + count + ' ürün');
+      toast(card.dataset.name + ' (' + grind + ') sepete eklendi');
+    });
+  });
+  cartBtn.addEventListener('click', function () {
+    toast(count ? 'Sepette ' + count + ' paket var. Örnek sitede ödeme adımı yok.' : 'Sepetin boş. Kahvelerden birini ekleyebilirsin.');
+  });
+
+  /* Demleme hesaplayıcı */
+  var methods = {
+    v60:      { name: 'V60',          water: 250, ratio: 16, unit: 'ml', label: 'su', grind: 'Orta-ince, iri tuz gibi', time: '2:30–3:00 dakika', temp: '92–94 °C' },
+    press:    { name: 'French press', water: 250, ratio: 15, unit: 'ml', label: 'su', grind: 'Kalın, deniz tuzu gibi', time: '4 dakika demle, sonra bastır', temp: '94–96 °C' },
+    cezve:    { name: 'Cezve',        water: 70,  ratio: 10, unit: 'ml', label: 'su', grind: 'Un gibi çok ince', time: 'Kısık ateşte 3–4 dakika, kaynatmadan', temp: 'Soğuk suyla başla' },
+    espresso: { name: 'Espresso',     water: 36,  ratio: 2,  unit: 'g',  label: 'fincanda espresso', grind: 'İnce', time: '25–30 saniye', temp: '93 °C, 9 bar' }
+  };
+  var cups = 2;
+  var cupsEl = $('#cups');
+  function renderBrew() {
+    var key = ($('input[name="method"]:checked') || {}).value || 'v60';
+    var m = methods[key];
+    var water = m.water * cups;
+    var coffee = Math.round(water / m.ratio);
+    cupsEl.textContent = cups;
+    $('#brew-title').textContent = m.name + ' · ' + cups + ' fincan';
+    $('#dose-coffee').textContent = coffee + ' g';
+    $('#dose-water').textContent = water + ' ' + m.unit;
+    $('#water-label').textContent = m.label;
+    $('#tip-grind').textContent = m.grind;
+    $('#tip-time').textContent = m.time;
+    $('#tip-water').textContent = m.temp;
+    $('#cups-minus').disabled = cups <= 1;
+    $('#cups-plus').disabled = cups >= 8;
+  }
+  $$('input[name="method"]').forEach(function (r) { r.addEventListener('change', renderBrew); });
+  $('#cups-minus').addEventListener('click', function () { if (cups > 1) { cups -= 1; renderBrew(); } });
+  $('#cups-plus').addEventListener('click', function () { if (cups < 8) { cups += 1; renderBrew(); } });
+  renderBrew();
+
+  /* Atölye formu */
+  var form = $('#reserve-form');
+  var wsSelect = $('#ws-select');
+  $$('.pick').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      wsSelect.value = btn.dataset.ws;
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { $('#ws-name').focus({ preventScroll: true }); }, 350);
+    });
+  });
+  function setError(input, errEl, bad) {
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    errEl.hidden = !bad;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#ws-name');
+    var phone = $('#ws-phone');
+    var digits = phone.value.replace(/\D/g, '');
+    var nameBad = name.value.trim().length < 2;
+    var phoneBad = digits.length < 10 || digits.length > 11;
+    setError(name, $('#ws-name-err'), nameBad);
+    setError(phone, $('#ws-phone-err'), phoneBad);
+    if (nameBad) { name.focus(); return; }
+    if (phoneBad) { phone.focus(); return; }
+    var first = name.value.trim().split(/\s+/)[0];
+    var ws = wsSelect.options[wsSelect.selectedIndex].text;
+    var ok = $('#reserve-ok');
+    ok.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = 'Teşekkürler ' + first + '!';
+    var p = document.createElement('span');
+    p.textContent = ws + ' için ' + $('#ws-people').value + ' kişilik talebini aldık. Örnek site olduğu için talep gönderilmedi.';
+    ok.appendChild(b);
+    ok.appendChild(p);
+    ok.hidden = false;
+  });
+
+  /* Açık mı? (İstanbul saati) */
+  var schedule = { 0: ['09:00', '20:00'], 1: null, 2: ['08:00', '19:00'], 3: ['08:00', '19:00'], 4: ['08:00', '19:00'], 5: ['08:00', '19:00'], 6: ['09:00', '20:00'] };
+  var dayNames = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var suffix = { '08:00': "08:00'de", '09:00': "09:00'da", '19:00': "19:00'da", '20:00': "20:00'de" };
+  function toMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+  function renderStatus() {
+    var day, mins;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      var get = function (t) { return (parts.filter(function (x) { return x.type === t; })[0] || {}).value; };
+      day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      mins = (+get('hour') % 24) * 60 + +get('minute');
+    } catch (err) { return; }
+    if (day < 0 || isNaN(mins)) return;
+
+    $$('.hours tr').forEach(function (tr) {
+      tr.classList.toggle('today', tr.dataset.days.split(' ').indexOf(String(day)) > -1);
+    });
+
+    var el = $('#open-status');
+    var text = el.querySelector('span');
+    var today = schedule[day];
+    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
+      el.classList.add('open');
+      text.textContent = 'Şu an açık · ' + suffix[today[1]] + ' kapanır';
+      return;
+    }
+    el.classList.remove('open');
+    if (today && mins < toMin(today[0])) {
+      text.textContent = 'Şu an kapalı · bugün ' + suffix[today[0]] + ' açılır';
+      return;
+    }
+    for (var i = 1; i <= 7; i++) {
+      var d = (day + i) % 7;
+      if (schedule[d]) {
+        text.textContent = 'Şu an kapalı · ' + (i === 1 ? 'yarın' : dayNames[d]) + ' ' + suffix[schedule[d][0]] + ' açılır';
+        return;
+      }
+    }
+  }
+  renderStatus();
+  setInterval(renderStatus, 60000);
+
+  /* Kopyala */
+  $$('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = document.getElementById(btn.dataset.copy);
+      var value = src.textContent.trim();
+      function selectText() {
+        var range = document.createRange();
+        range.selectNodeContents(src);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        toast('Metni seçtim, uzun basıp kopyalayabilirsin');
+      }
+      try {
+        navigator.clipboard.writeText(value).then(function () { toast('Kopyalandı: ' + value); }, selectText);
+      } catch (err) { selectText(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
